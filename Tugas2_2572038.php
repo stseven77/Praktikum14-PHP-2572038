@@ -13,14 +13,11 @@ try {
 }
 
 session_start();
-
-// Pesan sukses dari redirect register
 $message = "";
 if (isset($_GET['msg'])) {
     $message = "<div class='alert alert-success'>" . htmlspecialchars($_GET['msg']) . "</div>";
 }
 
-// 1. Proses Register (Sesuai Slide 24)
 if (isset($_POST['register'])) {
     $username = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_SPECIAL_CHARS);
     $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
@@ -31,7 +28,6 @@ if (isset($_POST['register'])) {
         $stmt = $conn->prepare($sql);
         $stmt->execute([':username' => $username, ':email' => $email, ':password' => $password]);
         
-        // Redirect setelah register
         header("Location: Tugas2_2572038.php?msg=Registrasi Berhasil! Silakan Login.");
         exit;
     } catch(PDOException $e) {
@@ -39,7 +35,6 @@ if (isset($_POST['register'])) {
     }
 }
 
-// 2. Proses Login
 if (isset($_POST['login'])) {
     $user = $_POST['user'];
     $pass = $_POST['password'];
